@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>WayFinder | Games, Chance, and Strategy</title>
+    <link rel="stylesheet" href="css/arcade.css">
+    <link rel="stylesheet" href="css/pages/wayfinder.css">
+</head>
+
+<body>
+    <main>
+        <header>
+            <div class="eyebrow">Games, Chance, and Strategy · Interactive Laboratory</div>
+            <nav><a href="index.html">← Back to The Arcade</a></nav>
+            <h1>WayFinder <small>In Development · V3</small></h1>
+            <p class="subtitle">Construct a sequence of instructions to navigate the maze.</p>
+            <p><a href="wayfinderBooklet.pdf" target="_blank" rel="noopener">Read the Official Rules (PDF)</a></p>
+        </header>
+        <details class="panel instructions">
+            <summary>Quick Start</summary>
+            <ol>
+                <li>Choose who goes first and start a new game. Your pawn is purple; Naive's is orange.</li>
+                <li>Roll the dice. On later turns, you may reserve an unused special die or roll it again.</li>
+                <li>Select direction dice in the order you want to use them. Each moves your pawn one cell in the indicated direction. You cannot enter a barrier or an occupied cell with an ordinary move.</li>
+                <li>The rolled count is the normal maximum. The minimum is the longest legal sequence available using only direction dice, up to that count. Without a special instruction, you must meet that minimum. A special instruction may allow a longer sequence without raising the minimum; +1 and SLEEP have their own rules.</li>
+                <li>Select a highlighted destination (green), or a special target (yellow) when prompted. If multiple paths reach your destination, choose one. Numbered arrows show the planned moves.</li>
+                <li>Use Undo to remove the last instruction or Clear to start over. A legal partial sequence may lead to a dead end. Use Mark to save a complete legal sequence and select its mark later to restore it during the same turn.</li>
+                <li>Select Execute to commit your sequence. If no ordinary moves are available, you may pass or use an available legal special instruction.</li>
+            </ol>
+            <p><strong>Winning:</strong> End a valid sequence on the finish square. Passing through it is not enough.</p>
+        </details>
+        <section class="panel">
+            <h2>New game</h2>
+            <div class="settings">
+                <div><label for="first">First player</label><select id="first">
+                        <option value="0">Human</option>
+                        <option value="1">Naive · Random</option>
+                    </select></div><button id="new">New game</button>
+            </div>
+        </section>
+        <div class="layout">
+            <section class="panel">
+                <h2 id="maze"></h2>
+                <div id="board"></div>
+                <p class="note"><span style="color:#793e9e">● Human</span> · <span style="color:#ef8b24">● Naive</span>
+                    · Green = reachable · Yellow = special target</p>
+                <h3>Naive's last roll</h3>
+                <div id="opponent"></div><button id="review">Show Naive's last path</button>
+            </section>
+            <section class="panel">
+                <h2 id="turn"></h2>
+                <div id="status" class="status" aria-live="polite"></div>
+                <h3>Instruction count</h3>
+                <div id="count"></div>
+                <h3>Available dice</h3>
+                <div id="dice" class="row"></div>
+                <details class="instructions special-reference">
+                    <summary>Special Instructions</summary>
+                    <dl>
+                        <dt>JUMP</dt><dd>Jump over an adjacent barrier or opponent into the empty cell immediately beyond it.</dd>
+                        <dt>GC</dt><dd>Garbage Collect: remove an adjacent barrier and move into its cell.</dd>
+                        <dt>∅ (NOP)</dt><dd>Consume one instruction without moving.</dd>
+                        <dt>REPEAT</dt><dd>Repeat the preceding movement direction. Cannot be the first instruction.</dd>
+                        <dt>+1</dt><dd>Execute exactly one more directional instruction than the rolled count.</dd>
+                        <dt>SLEEP</dt><dd>Skip your turn; roll all dice on your next turn.</dd>
+                    </dl>
+                    <p class="note">Special instructions are optional. An unused special die may be reserved for the next turn.</p>
+                </details>
+                <h3>Sequence</h3>
+                <div id="seq" class="row"></div>
+                <div class="row"><button id="undo">Undo</button><button id="clear">Clear</button></div>
+                <h3>Destination / path</h3>
+                <div id="paths"></div>
+                <div class="row"><button id="execute">Execute</button><button id="mark">Mark</button></div>
+                <h3>Marked destinations</h3>
+                <div id="marks"></div>
+                <h3>Next turn</h3>
+                <div id="reserve"></div><button id="roll">Roll dice</button>
+            </section>
+        </div>
+        <section class="panel">
+            <h2>Activity</h2>
+            <p class="note">
+                Rolls are displayed as instruction count |
+                direction dice | special instruction.
+            </p>
+            <ol id="log" class="history"></ol>
+        </section>
+        <footer>&copy; 2026 Hal Smith · Games, Chance, and Strategy</footer>
+    </main>
+    <script src="js/wayfinder-mazes.js"></script>
+    <script src="js/wayfinder-engine.js"></script>
+    <script src="js/wayfinder-page.js"></script>
+</body>
+
+</html>

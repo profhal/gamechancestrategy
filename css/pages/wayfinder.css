@@ -1,0 +1,181 @@
+:root {
+    color-scheme: light;
+    font-family: var(--arcade-font);
+    background: var(--arcade-paper);
+    color: var(--arcade-ink)
+}
+
+main {
+    max-width: 1040px;
+    margin: auto
+}
+
+h1 {
+    margin-bottom: .25rem
+}
+
+h1 small {
+    font-size: .45em;
+    color: #53616b;
+    font-weight: 500
+}
+
+h2 {
+    margin-top: 0
+}
+
+h3 {
+    font-size: 1rem;
+    margin: 1rem 0 .4rem
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    gap: 1rem
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-items: center;
+    margin: .5rem 0
+}
+
+select {
+    font: inherit;
+    padding: .65rem;
+    border: 1px solid #9faeb5;
+    border-radius: 8px
+}
+
+#board svg {
+    width: 100%;
+    display: block
+}
+
+.cell {
+    cursor: pointer
+}
+
+button.die,
+.tile {
+    min-width: 43px;
+    min-height: 43px;
+    padding: .35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    font-size: 1.25rem;
+    border: 1px solid #9faeb5;
+    border-radius: 8px;
+    background: #edf4f7;
+    color: #202b35
+}
+
+button.die.special {
+    font-size: .85rem
+}
+
+button.active {
+    background: #cce8d6;
+    color: #173f55;
+    border-color: #28734e
+}
+
+button.die:hover:not(:disabled) {
+    background: #cce8d6;
+    color: #173f55
+}
+
+.tile small {
+    font-size: .65rem;
+    color: #53616b
+}
+
+.tile {
+    font-size: 1rem
+}
+
+#paths button,
+#marks button {
+    margin: .2rem;
+    font-size: .85rem
+}
+
+#reserve label {
+    font-weight: 400
+}
+
+#log {
+    max-height: 300px;
+    overflow: auto
+}
+
+.status {
+    font-size: 1rem
+}
+
+#opponent {
+    margin-bottom: .6rem
+}
+
+@media(max-width:740px) {
+    .layout {
+        grid-template-columns: 1fr
+    }
+
+    body {
+        padding: .75rem
+    }
+}
+
+#reserve {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: .6rem
+}
+
+.reserve-options {
+    display: grid;
+    gap: .4rem
+}
+
+#log li {
+    padding: .6rem 0;
+    border-bottom: 1px solid #ccd5d5
+}
+
+#log li div {
+    margin-top: .2rem
+}
+
+/* Expandable player instructions */
+.instructions summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--arcade-accent);
+}
+.instructions summary:focus-visible {
+    outline: 2px solid var(--arcade-focus);
+    outline-offset: 4px;
+}
+.instructions li { margin: .5rem 0; }
+.instructions p:last-child { margin-bottom: 0; }
+.special-reference {
+    border: 1px solid #d9deda;
+    border-radius: 8px;
+    padding: .7rem;
+    margin: .6rem 0;
+}
+.special-reference dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .65rem .8rem;
+    font-size: .94rem;
+}
+.special-reference dt { font-weight: 700; }
+.special-reference dd { margin: 0; }
